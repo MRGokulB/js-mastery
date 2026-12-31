@@ -1,21 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import localFont from "next/font/local";
+import "../styles/studio.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const displayFont = localFont({
+  variable: "--display",
+  display: "swap",
+  src: "./fonts/bricolage-grotesque.woff2",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const bodyFont = localFont({ variable: "--body", display: "swap", src: "./fonts/hanken-grotesk.woff2" });
+const monoFont = localFont({ variable: "--mono", display: "swap", src: "./fonts/jetbrains-mono.woff2" });
+const noteFont = localFont({ variable: "--note", display: "swap", src: "./fonts/caveat.woff2" });
 
 const DOMAIN = "https://hub-bay-six-16.vercel.app";
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#fbf7eb",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -23,10 +22,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "JavaScript Universe | Visual V8 Internals & Interactive Architecture",
+    default: "JavaScript Universe | Learn JavaScript step by step",
     template: "%s | JavaScript Universe",
   },
-  description: "Master JavaScript through interactive visualizers. Explore Call Stack vs Heap memory, Closures, Event Loop microtasks, and V8 engine compilation.",
+  description:
+    "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
   keywords: [
     "JavaScript visualizer",
     "Learn JavaScript",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     "Execution context",
     "Closures explained visually",
     "Interactive computer science",
-    "Frontend development"
+    "Frontend development",
   ],
   authors: [{ name: "JavaScript Universe Team" }],
   creator: "JavaScript Universe",
@@ -45,16 +45,17 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" }
+      { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: "/apple-icon.png"
+    apple: "/apple-icon.png",
   },
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "JavaScript Universe | Visual V8 Internals & Interactive Architecture",
-    description: "Deep dive into JavaScript mechanics with interactive visualizers. From memory pointers to the Event Loop.",
+    title: "JavaScript Universe | Learn JavaScript step by step",
+    description:
+      "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
     url: DOMAIN,
     siteName: "JavaScript Universe",
     locale: "en_US",
@@ -62,8 +63,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "JavaScript Universe | Visual V8 Internals & Interactive Architecture",
-    description: "Interactive JavaScript visual roadmap: Stack vs Heap, Event Loop, Closures, and V8 engine internals.",
+    title: "JavaScript Universe | Learn JavaScript step by step",
+    description:
+      "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
   },
   robots: {
     index: true,
@@ -81,92 +83,46 @@ export const metadata: Metadata = {
 const educationalOrgJsonLd = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "name": "JavaScript Universe",
-  "url": DOMAIN,
-  "description": "An interactive, visual platform explaining JavaScript runtime mechanics, memory management, and V8 engine architecture.",
-  "sameAs": [
-    "https://github.com/MRGokulB/js-mastery"
-  ]
+  name: "JavaScript Universe",
+  url: DOMAIN,
+  description:
+    "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
+  sameAs: ["https://github.com/MRGokulB/js-mastery"],
 };
 
 const webAppJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "JavaScript Universe Visual Explorer",
-  "url": DOMAIN,
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "All",
-  "offers": {
+  name: "JavaScript Universe Visual Explorer",
+  url: DOMAIN,
+  applicationCategory: "EducationalApplication",
+  operatingSystem: "All",
+  offers: {
     "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
+    price: "0",
+    priceCurrency: "USD",
   },
-  "featureList": [
-    "Interactive Call Stack vs Heap memory visualizer",
-    "Live Event Loop microtask and macrotask simulation",
-    "Closures and lexical scope chain mapping",
-    "V8 Hidden Classes and property offset tracking",
-    "Interactive code-stepping with line-by-line explanation"
-  ]
+  featureList: [
+    "Line-by-line code tracing",
+    "Visual state and console output",
+    "Prediction questions",
+    "Seven interactive lesson apps",
+  ],
 };
 
 const courseJsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
-  "name": "JavaScript Runtime & V8 Engine Architecture Visual Course",
-  "description": "Comprehensive visual guide to mastering JavaScript execution context, memory allocation, prototype chains, and concurrency.",
-  "provider": {
+  name: "JavaScript in motion",
+  description:
+    "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
+  provider: {
     "@type": "EducationalOrganization",
-    "name": "JavaScript Universe",
-    "url": DOMAIN
+    name: "JavaScript Universe",
+    url: DOMAIN,
   },
-  "educationalLevel": "Intermediate to Advanced",
-  "about": [
-    "JavaScript",
-    "V8 Engine",
-    "Memory Management",
-    "Event Loop",
-    "Asynchronous Programming"
-  ]
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is the difference between the Call Stack and Heap in JavaScript?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The Call Stack is fast, contiguous memory used for tracking function execution and storing primitive values (numbers, booleans, 31-bit Smis). The Heap is an unorganized memory pool used for dynamic object and array allocation. Variables referencing objects on the stack store a memory address pointing to the heap."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How does the JavaScript Event Loop prioritize Microtasks over Macrotasks?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Whenever the Call Stack empties, the Event Loop checks the Microtask Queue first (e.g., Promise reactions, queueMicrotask). The engine drains all microtasks completely before executing the next Macrotask (e.g., setTimeout, setInterval, I/O events)."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What are V8 Hidden Classes and Shapes in JavaScript?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Because JavaScript is dynamically typed, the V8 engine creates Hidden Classes (Shapes/Maps) under the hood. When properties are added to an object in the same order, objects share the same shape, enabling Inline Caches (IC) for O(1) property access speeds."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do Closures retain memory in JavaScript?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "When an inner function references variables from an outer function, the engine stores the outer function's lexical scope environment on the Heap rather than popping it from the Stack, keeping those variables accessible across asynchronous calls."
-      }
-    }
-  ]
+  educationalLevel: "Beginner to Advanced",
+  about: ["JavaScript", "V8 Engine", "Memory Management", "Event Loop", "Asynchronous Programming"],
 };
 
 export default function RootLayout({
@@ -177,7 +133,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={[displayFont.variable, bodyFont.variable, monoFont.variable, noteFont.variable].join(
+        " ",
+      )}
       suppressHydrationWarning
     >
       <head>
@@ -186,17 +144,23 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/apple-icon.png" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`,
           }}
         />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalOrgJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(educationalOrgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
+        />
       </head>
-      <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#fafbfc] dark:bg-[#07090e] text-[#0f172a] dark:text-slate-100 selection:bg-slate-200 selection:text-black transition-colors duration-200">
-        {children}
-      </body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

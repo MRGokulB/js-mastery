@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useState } from "react";
+import type { LucideIcon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
@@ -12,10 +12,6 @@ import {
   Activity,
   Workflow,
   Code2,
-  Zap,
-  CheckCircle2,
-  Sliders,
-  Play,
   Grid,
   X
 } from "lucide-react";
@@ -32,7 +28,7 @@ const SYSTEM_ICONS = {
   "dom-apis": Layers
 };
 
-function SystemBentoCard({ item, IconComp }: { item: V8ModuleMeta; IconComp: any }) {
+function SystemBentoCard({ item, IconComp }: { item: V8ModuleMeta; IconComp: LucideIcon }) {
   const [mousePos, setMousePos] = useState({ x: -999, y: -999 });
   const [isHovered, setIsHovered] = useState(false);
 
@@ -100,10 +96,6 @@ function SystemBentoCard({ item, IconComp }: { item: V8ModuleMeta; IconComp: any
 export function HubScene() {
   const [selectedId, setSelectedId] = useState<string>("variables");
   const [showCatalogModal, setShowCatalogModal] = useState(false);
-
-  const activeModule = useMemo<V8ModuleMeta>(() => {
-    return V8_MODULE_SYSTEMS.find((m) => m.id === selectedId) || V8_MODULE_SYSTEMS[0];
-  }, [selectedId]);
 
   return (
     <div className="h-screen w-screen max-h-screen bg-[#080b14] dot-matrix-bg text-slate-100 font-cabinet selection:bg-amber-500/30 selection:text-white flex flex-col justify-between overflow-hidden relative">

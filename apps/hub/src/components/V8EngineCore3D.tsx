@@ -1,24 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Layers,
-  Workflow,
-  Code2,
-  Cpu,
-  Terminal,
-  Activity,
-  ArrowUpRight,
-  Sparkles,
-  Play,
-  RotateCcw,
-  Boxes,
-  Compass,
-  CheckCircle2,
-  Clock,
-  Zap
-} from "lucide-react";
+import { ArrowUpRight, Sparkles, Play, RotateCcw, Boxes } from "lucide-react";
 
 export interface V8ModuleMeta {
   id: string;
@@ -332,7 +315,7 @@ interface V8EngineCore3DProps {
   onSelectModule: (id: string) => void;
 }
 
-export default function V8EngineCore3D({ activeId, onSelectModule }: V8EngineCore3DProps) {
+export default function V8EngineCore3D({ activeId }: V8EngineCore3DProps) {
   const [stepIndex, setStepIndex] = useState(0);
 
   const activeModule = useMemo(() => {

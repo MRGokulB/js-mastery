@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: "https://async-event-loop-ten.vercel.app",
+      url: "https://async-event-loop.vercel.app",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
