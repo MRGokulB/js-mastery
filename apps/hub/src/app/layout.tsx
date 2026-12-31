@@ -20,13 +20,22 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const title = "JavaScript Universe | Learn JavaScript step by step";
+const description =
+  "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.";
+const preview = {
+  url: "/universe-card.jpg",
+  width: 1200,
+  height: 630,
+  alt: "JavaScript Universe retro computer and lesson disk",
+};
+
 export const metadata: Metadata = {
   title: {
-    default: "JavaScript Universe | Learn JavaScript step by step",
+    default: title,
     template: "%s | JavaScript Universe",
   },
-  description:
-    "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
+  description,
   keywords: [
     "JavaScript visualizer",
     "Learn JavaScript",
@@ -42,30 +51,23 @@ export const metadata: Metadata = {
   creator: "JavaScript Universe",
   publisher: "JavaScript Universe",
   metadataBase: new URL(DOMAIN),
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: "/apple-icon.png",
-  },
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "JavaScript Universe | Learn JavaScript step by step",
-    description:
-      "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
+    title,
+    description,
     url: DOMAIN,
     siteName: "JavaScript Universe",
     locale: "en_US",
     type: "website",
+    images: [preview],
   },
   twitter: {
     card: "summary_large_image",
-    title: "JavaScript Universe | Learn JavaScript step by step",
-    description:
-      "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
+    images: [preview],
+    title,
+    description,
   },
   robots: {
     index: true,
@@ -85,8 +87,8 @@ const educationalOrgJsonLd = {
   "@type": "EducationalOrganization",
   name: "JavaScript Universe",
   url: DOMAIN,
-  description:
-    "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
+  description,
+  logo: DOMAIN + "/icon.png",
   sameAs: ["https://github.com/MRGokulB/js-mastery"],
 };
 
@@ -95,6 +97,7 @@ const webAppJsonLd = {
   "@type": "WebApplication",
   name: "JavaScript Universe Visual Explorer",
   url: DOMAIN,
+  image: DOMAIN + preview.url,
   applicationCategory: "EducationalApplication",
   operatingSystem: "All",
   offers: {
@@ -114,12 +117,12 @@ const courseJsonLd = {
   "@context": "https://schema.org",
   "@type": "Course",
   name: "JavaScript in motion",
-  description:
-    "Learn JavaScript with seven interactive lessons. Follow each line, see what changes, and predict the output before opening the full visualizer.",
+  description,
   provider: {
     "@type": "EducationalOrganization",
     name: "JavaScript Universe",
     url: DOMAIN,
+    logo: DOMAIN + "/icon.png",
   },
   educationalLevel: "Beginner to Advanced",
   about: ["JavaScript", "V8 Engine", "Memory Management", "Event Loop", "Asynchronous Programming"],
@@ -139,9 +142,6 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/apple-icon.png" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark");}else{document.documentElement.classList.remove("dark");}}catch(e){}})();`,

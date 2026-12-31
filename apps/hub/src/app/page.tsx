@@ -105,7 +105,8 @@ export default function Home() {
     <div className="studio">
       <header className="mast">
         <a href="#" className="brand">
-          <b>JS</b>JavaScript Universe
+          <Image src="/icon.svg" width={42} height={42} alt="" unoptimized loading="eager" />
+          JavaScript Universe
         </a>
         <nav aria-label="Primary">
           <button aria-label="Lessons" className="catalog" onClick={() => j.open("topics")}>
