@@ -1,68 +1,70 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import { NavigationControls } from "@/components/navigation/NavigationControls";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const display = localFont({
+  variable: "--display",
+  display: "swap",
+  src: "./fonts/bricolage-grotesque.woff2",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+const body = localFont({ variable: "--body", display: "swap", src: "./fonts/hanken-grotesk.woff2" });
+const mono = localFont({ variable: "--mono", display: "swap", src: "./fonts/jetbrains-mono.woff2" });
+const url = "https://control-flow-ruby.vercel.app/";
+const title = "JavaScript Control Flow & Logic | JavaScript Universe";
+const description =
+  "Run Midnight Arcade to learn JavaScript control flow. Trace if/else, truthiness, equality, short-circuiting, switch, loops and early returns.";
+const images = [
+  {
+    url: "/control-flow.jpg",
+    width: 1200,
+    height: 630,
+    alt: "JavaScript Universe arcade showing how a score earns a badge",
+  },
+];
 export const metadata: Metadata = {
-  title: "Control Flow & Logic | JavaScript Universe",
-  description: "Master JavaScript Control Flow. Visual explanations for If/Else, Switch, Ternary Operators, and the Truthy/Falsy nature of JS with interactive WebGL/GSAP animations.",
-  keywords: ["JavaScript Control Flow", "Truthy Falsy", "JS Switch Statement", "Ternary Operator", "Learn JavaScript", "Interactive JS"],
-  openGraph: {
-    title: "Control Flow & Logic | JavaScript Universe",
-    description: "Learn how JavaScript makes decisions. Interactive visualizers for if/else, switch, and truthy/falsy values.",
-    type: "website",
-  }
+  metadataBase: new URL(url),
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { title, description, url, siteName: "JavaScript Universe", type: "article", images },
+  twitter: { card: "summary_large_image", title, description, images },
 };
-
-const jsonLd = {
+const lesson = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Course",
-      "name": "JavaScript Control Flow & Logic",
-      "description": "Visual guide to JavaScript decision making, truthy/falsy evaluation, and branching logic.",
-      "provider": {
-        "@type": "EducationalOrganization",
-        "name": "JS Universe"
-      }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "What are truthy and falsy values in JavaScript?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "In JavaScript, a falsy value is a value that is considered false when encountered in a Boolean context. There are only 6 falsy values: false, 0, '', null, undefined, and NaN. Everything else is truthy."
-          }
-        }
-      ]
-    }
-  ]
+  "@type": "LearningResource",
+  name: title,
+  description,
+  url,
+  image: url + "control-flow.jpg",
+  inLanguage: "en",
+  isAccessibleForFree: true,
+  author: { "@type": "Person", name: "Gokul Boddawar" },
+  publisher: {
+    "@type": "EducationalOrganization",
+    name: "JavaScript Universe",
+    url: "https://hub-bay-six-16.vercel.app/",
+    logo: url + "icon.png",
+  },
 };
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={[display.variable, body.variable, mono.variable].join(" ")}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <NavigationControls topicName="Control Flow & Logic" />
-        {children}
-      </body>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{const t=localStorage.getItem("theme");document.documentElement.classList.toggle("dark",t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))}catch{}',
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(lesson) }}
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
